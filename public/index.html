@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant Messenger</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="auth">
+  <form id="authForm">
+    <h1>Instant Messenger</h1>
+    <p id="authSubtitle">Log in to your account</p>
+    <input id="username" name="username" placeholder="Username" autocomplete="username" required>
+    <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <label id="picField" hidden>Profile picture (optional)
+      <input id="regPic" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+    </label>
+    <button id="authSubmit" class="primary">Log in</button>
+    <p id="authError" role="alert"></p>
+    <button type="button" id="authToggle" class="link">New here? Create an account</button>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <aside>
+    <header>
+      <label class="myAvatar" title="Change profile picture">
+        <img id="myPic" alt="Your profile picture" src="/images/default-avatar.png">
+        <input id="changePic" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+      </label>
+      <strong id="myName"></strong>
+      <button id="logout">Log out</button>
+    </header>
+    <input id="search" type="search" placeholder="Search people" aria-label="Search people">
+    <ul id="users"></ul>
+  </aside>
+
+  <section id="chat">
+    <div id="empty">Select a person to start chatting</div>
+    <div id="conversation" hidden>
+      <header>
+        <button id="back" aria-label="Back to contacts">←</button>
+        <img id="peerPic" alt="">
+        <div><strong id="peerName"></strong><small id="peerStatus"></small></div>
+        <button id="deleteChat">Delete chat</button>
+      </header>
+      <ol id="messages"></ol>
+      <div id="fileBar" hidden><span id="fileName"></span><button id="clearFile">Remove</button></div>
+      <form id="composer">
+        <label class="attach" title="Attach a file (max 25 MB)">📎<input id="file" type="file" hidden></label>
+        <textarea id="text" rows="1" maxlength="5000" placeholder="Type a message" aria-label="Message"></textarea>
+        <button class="primary" id="send">Send</button>
+      </form>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" hidden></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
